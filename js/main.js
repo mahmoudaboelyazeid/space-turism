@@ -64,11 +64,8 @@ async function getData() {
 
   try {
 
-    let response = await fetch("../space-tourism-website-main/starter-code/data.json")
+    let response = await fetch("./data.json")
     let data = await response.json();
-
-    console.log(data);
-
     destinationsData = data.destinations;
     crewData = data.crew;
     technoData = data.technology
@@ -98,7 +95,7 @@ function details_Destination(data) {
     
         <div class="l-content">
         <div class="content-2">
-        <img class="rounded" src="${"../space-tourism-website-main/starter-code/" + element.images.webp.replace("./", "")}" alt="photo">
+        <img class="rounded" src="${"./space-tourism-website-main/starter-code/" + element.images.webp.replace("./", "")}" alt="photo">
         </div>
         </div>
         
@@ -174,7 +171,7 @@ function details_crew(data) {
         </div>
         <div class="div-img">
           <div>
-            <img src="${"../space-tourism-website-main/starter-code/" + element.images.webp.replace("./", "")}" alt="">
+            <img src="${"./space-tourism-website-main/starter-code/" + element.images.webp.replace("./", "")}" alt="">
           </div>
         </div>
   
@@ -224,7 +221,7 @@ function details_technology(data) {
 
       <div>
         <div>
-          <img class = "rounded" src="${"../space-tourism-website-main/starter-code/" + element.images.portrait.replace("./", "")}" alt="">
+          <img class = "rounded" src="${"./space-tourism-website-main/starter-code/" + element.images.portrait.replace("./", "")}" alt="">
             </div>
       </div>
 
@@ -285,11 +282,33 @@ document.getElementById("content").addEventListener("click", (e) => {
 document.getElementById("Crew").addEventListener('click', (e) => {
   e.preventDefault();
   changeBackground('../space-tourism-website-main/starter-code/assets/crew/background-crew-desktop.jpg');
-  details_crew(crewData);
+  if (crewData) {
+    details_crew(crewData);
+  } else {
+    Swal.fire({
+      title: "Wait",
+      text: "Loading data...",
+      icon: "info",
+      didOpen: () => {
+        Swal.showLoading();
+      }
+    });
+  }
 })
 
 document.getElementById("Technology").addEventListener('click', (e) => {
   e.preventDefault();
   changeBackground('../space-tourism-website-main/starter-code/assets/technology/background-technology-desktop.jpg');
-  details_technology(technoData);
+  if (technoData) {
+    details_technology(technoData);
+  } else {
+    Swal.fire({
+      title: "Wait",
+      text: "Loading data...",
+      icon: "info",
+      didOpen: () => {
+        Swal.showLoading();
+      }
+    });
+  }
 })
